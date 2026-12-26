@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beginner Short-Neck Bağlama Sheet (D–G–A Tuning)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet {
+      width: 297mm;
+      min-height: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 10mm 12mm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 12px !important; }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 14px;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 8px;
+      }
+      header .text-right {
+        text-align: left;
+        width: 100%;
+      }
+      #fretboard-container {
+        overflow-x: auto;
+      }
+      #fretboard-container svg {
+        min-width: 680px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm 10mm;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+        margin: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        height: auto;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-6">
+
+  <!-- Print Toolbar (Hidden on Print) -->
+  <div class="no-print max-w-[297mm] mx-auto mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold px-3.5 py-2 rounded-lg transition border border-slate-300">
+        &#8592; Home
+      </a>
+      <div>
+        <p class="text-sm font-semibold text-slate-800">Beginner-Proof A4 Landscape Sheet — <strong>D–G–A Tuning (Open Re)</strong></p>
+        <p class="text-xs text-slate-500">Print in <strong>Landscape</strong> mode on <strong>A4</strong> paper at 100% scale.</p>
+      </div>
+    </div>
+    <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition cursor-pointer">
+      Print / Save PDF
+    </button>
+  </div>
+
+  <!-- Main A4 Landscape Sheet -->
+  <main class="sheet">
+
+    <!-- Header -->
+    <header class="flex justify-between items-end border-b-2 border-slate-900 pb-2.5 mb-3">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">
+          Short-Neck Bağlama: Beginner's One-Page Map
+        </h1>
+        <p class="text-xs font-medium text-slate-600 mt-0.5">
+          Tuning: <strong class="text-slate-900">D – G – A (Re – Sol – La)</strong> &bull; First 10 Frets Only
+        </p>
+      </div>
+      <div class="text-right text-xs text-slate-600 bg-slate-100 border border-slate-200 rounded-lg px-3 py-1.5">
+        <span class="font-bold text-slate-900">Turkish = Western:</span>
+        Do=C &middot; Re=D &middot; Mi=E &middot; Fa=F &middot; Sol=G &middot; La=A &middot; Si=B
+      </div>
+    </header>
+
+    <!-- 1. Master Beginner Fretboard (Frets 0-10) -->
+    <section class="mb-3">
+      <div class="flex justify-between items-center mb-1.5 flex-wrap gap-2">
+        <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide">
+          1. The First 10 Frets (Where 90% of Beginner Songs Live)
+        </h2>
+        <div class="flex items-center gap-4 text-[11px] text-slate-600">
+          <span class="flex items-center gap-1.5">
+            <span class="inline-block w-4 h-4 rounded-full border-2 border-slate-900 bg-white"></span>
+            <strong class="text-slate-900">Natural Note</strong> (Focus here first)
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="inline-block w-3.5 h-3.5 rounded-full bg-slate-200 border border-slate-300"></span>
+            Microtone / Sharp / Flat (Subtle)
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-slate-900 text-[9px] font-bold">1</span>
+            Wider Fret Landmark
+          </span>
+        </div>
+      </div>
+
+      <div id="fretboard-container" class="w-full border border-slate-300 rounded-xl overflow-hidden bg-white p-2"></div>
+    </section>
+
+    <!-- 2. Bottom Row: 3 Beginner Visual Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-1">
+
+      <!-- Card A: Left-Hand Finger Guide -->
+      <div class="border border-slate-300 rounded-xl p-3 bg-slate-50 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-900 mb-1.5 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-900 text-white text-[10px]">2</span>
+            Where Your Left Fingers Go
+          </h3>
+          <p class="text-[11px] text-slate-600 mb-2">
+            Keep your hand relaxed in the <strong>Fret 1–4 zone</strong>. Don't slide one finger up and down!
+          </p>
+          <ul class="space-y-1.5 text-[11.5px]">
+            <li class="flex items-center gap-2">
+              <span class="w-16 font-bold text-slate-900 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-center text-[10px]">Index (1)</span>
+              <span>Fret <strong>1</strong> (and sometimes 2)</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-16 font-bold text-slate-900 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-center text-[10px]">Middle (2)</span>
+              <span>Fret <strong>3</strong> (Mi on D string)</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-16 font-bold text-slate-900 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-center text-[10px]">Ring (3)</span>
+              <span>Fret <strong>4</strong> (Fa on D string)</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-16 font-bold text-white bg-slate-800 rounded px-1.5 py-0.5 text-center text-[10px]">Thumb (T)</span>
+              <span>Wraps over top for <strong>A (La)</strong> bass string</span>
+            </li>
+          </ul>
+        </div>
+        <div class="mt-2 pt-1.5 border-t border-slate-200 text-[10px] text-slate-500">
+          Press <strong>just behind</strong> the tied fret, toward the tuning pegs.
+        </div>
+      </div>
+
+      <!-- Card B: How to Read 3-Line Tab (With Real Example) -->
+      <div class="border border-slate-300 rounded-xl p-3 bg-slate-50 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-900 mb-1.5 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-900 text-white text-[10px]">3</span>
+            How to Read Tabs (Try This Melody!)
+          </h3>
+          <p class="text-[11px] text-slate-600 mb-2">
+            Each line is a string. Each number is the <strong>fret</strong> to press (<strong>0</strong> = open string).
+          </p>
+          <div id="tab-example-container" class="bg-white border border-slate-200 rounded-lg p-2"></div>
+        </div>
+        <div class="mt-2 pt-1.5 border-t border-slate-200 text-[10px] text-slate-600">
+          <strong>Read left to right:</strong> D open (Re) &rarr; Fret 3 (Mi) &rarr; Fret 4 (Fa) &rarr; Fret 7 (Sol) &rarr; Fret 4 &rarr; Fret 3 &rarr; D open.
+        </div>
+      </div>
+
+      <!-- Card C: Quick Tuning & Sanity Checks -->
+      <div class="border border-slate-300 rounded-xl p-3 bg-slate-50 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-900 mb-1.5 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-900 text-white text-[10px]">4</span>
+            30-Second Tuning Check
+          </h3>
+          <p class="text-[11px] text-slate-600 mb-2">
+            Before practicing, pluck these pairs—they should sound like the <strong>exact same note</strong>:
+          </p>
+          <div class="space-y-1.5 text-[11.5px]">
+            <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex justify-between items-center">
+              <span class="font-semibold text-slate-800">Open G (Middle) = D Fret 7</span>
+              <span class="text-[10px] font-bold bg-slate-900 text-white px-2 py-0.5 rounded-full">Sol</span>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex justify-between items-center">
+              <span class="font-semibold text-slate-800">Open A (Top/Chin) = G Fret 3</span>
+              <span class="text-[10px] font-bold bg-slate-900 text-white px-2 py-0.5 rounded-full">La</span>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex justify-between items-center">
+              <span class="font-semibold text-slate-800">A Fret 4 = G Fret 7</span>
+              <span class="text-[10px] font-bold bg-slate-900 text-white px-2 py-0.5 rounded-full">Do</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-2 pt-1.5 border-t border-slate-200 text-[10px] text-slate-500">
+          <strong>Key:</strong> b = Bemol (flat) &middot; b2 = Microtonal flat &middot; # = Diyez (sharp) &middot; #3 = Microtonal sharp
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const strings = [
+      {
+        label: 'D (Re)',
+        physical: 'Thinnest • Closest to FLOOR ↓',
+        notes: [
+          { t: 'Re',   w: 'D', nat: true },
+          { t: 'Mib',  nat: false },
+          { t: 'Mib2', nat: false },
+          { t: 'Mi',   w: 'E', nat: true },
+          { t: 'Fa',   w: 'F', nat: true },
+          { t: 'Fa#3', nat: false },
+          { t: 'Fa#',  nat: false },
+          { t: 'Sol',  w: 'G', nat: true },
+          { t: 'Lab',  nat: false },
+          { t: 'Lab2', nat: false },
+          { t: 'La',   w: 'A', nat: true }
+        ]
+      },
+      {
+        label: 'G (Sol)',
+        physical: 'Middle String',
+        notes: [
+          { t: 'Sol',  w: 'G', nat: true },
+          { t: 'Lab',  nat: false },
+          { t: 'Lab2', nat: false },
+          { t: 'La',   w: 'A', nat: true },
+          { t: 'Sib',  nat: false },
+          { t: 'Sib2', nat: false },
+          { t: 'Si',   w: 'B', nat: true },
+          { t: 'Do',   w: 'C', nat: true },
+          { t: 'Do#3', nat: false },
+          { t: 'Do#',  nat: false },
+          { t: 'Re',   w: 'D', nat: true }
+        ]
+      },
+      {
+        label: 'A (La)',
+        physical: 'Thickest • Closest to CHIN ↑',
+        notes: [
+          { t: 'La',   w: 'A', nat: true },
+          { t: 'Sib',  nat: false },
+          { t: 'Sib2', nat: false },
+          { t: 'Si',   w: 'B', nat: true },
+          { t: 'Do',   w: 'C', nat: true },
+          { t: 'Do#3', nat: false },
+          { t: 'Do#',  nat: false },
+          { t: 'Re',   w: 'D', nat: true },
+          { t: 'Mib',  nat: false },
+          { t: 'Mib2', nat: false },
+          { t: 'Mi',   w: 'E', nat: true }
+        ]
+      }
+    ];
+
+    const widerFrets = new Set([1, 4, 7, 8]);
+
+    function renderFretboard() {
+      const w = 1040, h = 252;
+      const labelW = 148;
+      const openW = 68;
+      const fretStart = labelW + openW;
+      const fretW = (w - fretStart - 16) / 10;
+      const rowY = [62, 126, 190];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">`;
+
+      svg += `<rect x="${fretStart}" y="30" width="${fretW * 4}" height="188" fill="#f8fafc" rx="4"/>`;
+      svg += `<text x="${fretStart + fretW * 2}" y="22" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle" letter-spacing="0.06em">BEGINNER HOME ZONE (FRETS 1–4)</text>`;
+      svg += `<text x="${labelW + openW / 2}" y="22" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">OPEN</text>`;
+
+      strings.forEach((s, idx) => {
+        const y = rowY[idx];
+        const thickness = idx === 0 ? 1.4 : idx === 1 ? 2.1 : 3.0;
+
+        svg += `<text x="${labelW - 14}" y="${y - 3}" font-size="15" font-weight="800" fill="#0f172a" text-anchor="end">${s.label}</text>`;
+        svg += `<text x="${labelW - 14}" y="${y + 12}" font-size="9.5" font-weight="500" fill="#64748b" text-anchor="end">${s.physical}</text>`;
+
+        svg += `<line x1="${fretStart}" y1="${y}" x2="${w - 16}" y2="${y}" stroke="#94a3b8" stroke-width="${thickness}"/>`;
+      });
+
+      for (let f = 0; f <= 10; f++) {
+        const x = fretStart + f * fretW;
+        svg += `<line x1="${x}" y1="30" x2="${x}" y2="216" stroke="${f === 0 ? '#0f172a' : '#cbd5e1'}" stroke-width="${f === 0 ? 4.5 : 1.5}"/>`;
+
+        if (f > 0) {
+          const cx = x - fretW / 2;
+          const isWider = widerFrets.has(f);
+          if (isWider) {
+            svg += `<circle cx="${cx}" cy="234" r="10.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>`;
+          }
+          svg += `<text x="${cx}" y="238" font-size="11" font-weight="${isWider ? '800' : '600'}" fill="#0f172a" text-anchor="middle">${f}</text>`;
+        }
+      }
+
+      strings.forEach((s, rowIdx) => {
+        const y = rowY[rowIdx];
+
+        s.notes.forEach((n, f) => {
+          const cx = f === 0 ? (labelW + openW / 2) : (fretStart + (f - 1) * fretW + fretW / 2);
+
+          if (n.nat) {
+            const r = f === 0 ? 22 : 21;
+            svg += `<circle cx="${cx}" cy="${y}" r="${r}" fill="${f === 0 ? '#0f172a' : '#ffffff'}" stroke="#0f172a" stroke-width="2.4"/>`;
+            svg += `<text x="${cx}" y="${y + 2}" font-size="14" font-weight="800" fill="${f === 0 ? '#ffffff' : '#0f172a'}" text-anchor="middle">${n.t}</text>`;
+            svg += `<text x="${cx}" y="${y + 13}" font-size="8.5" font-weight="600" fill="${f === 0 ? '#cbd5e1' : '#64748b'}" text-anchor="middle">(${n.w})</text>`;
+          } else {
+            svg += `<circle cx="${cx}" cy="${y}" r="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>`;
+            svg += `<text x="${cx}" y="${y + 3.5}" font-size="8.5" font-weight="600" fill="#64748b" text-anchor="middle">${n.t}</text>`;
+          }
+        });
+      });
+
+      svg += `</svg>`;
+      document.getElementById('fretboard-container').innerHTML = svg;
+    }
+
+    function renderTabExample() {
+      const w = 310, h = 92;
+      const lineY = [20, 40, 60];
+      const labels = [
+        { s: 'D', sub: 'Floor ↓' },
+        { s: 'G', sub: 'Mid' },
+        { s: 'A', sub: 'Chin ↑' }
+      ];
+      const notes = [
+        { f: 0, n: 'Re' },
+        { f: 3, n: 'Mi' },
+        { f: 4, n: 'Fa' },
+        { f: 7, n: 'Sol' },
+        { f: 4, n: 'Fa' },
+        { f: 3, n: 'Mi' },
+        { f: 0, n: 'Re' }
+      ];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">`;
+      lineY.forEach((y, idx) => {
+        svg += `<text x="4" y="${y + 3}" font-size="11" font-weight="800" fill="${idx === 0 ? '#0f172a' : '#64748b'}">${labels[idx].s}</text>`;
+        svg += `<text x="16" y="${y + 3}" font-size="7.5" font-weight="500" fill="#64748b">${labels[idx].sub}</text>`;
+        svg += `<line x1="48" y1="${y}" x2="${w - 8}" y2="${y}" stroke="${idx === 0 ? '#0f172a' : '#94a3b8'}" stroke-width="1.4"/>`;
+      });
+
+      notes.forEach((item, i) => {
+        const x = 68 + i * 35;
+        svg += `<rect x="${x - 8}" y="${lineY[0] - 9}" width="16" height="18" rx="4" fill="#ffffff"/>`;
+        svg += `<text x="${x}" y="${lineY[0] + 4}" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">${item.f}</text>`;
+        svg += `<text x="${x}" y="82" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">${item.n}</text>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById('tab-example-container').innerHTML = svg;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFretboard();
+      renderTabExample();
+    });
+  </script>
+</body>
+</html>

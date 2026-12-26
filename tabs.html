@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Read Tabs — Short-Neck Bağlama (D–G–A)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen p-4 sm:p-6">
+
+  <!-- Top Navigation Bar -->
+  <div class="no-print max-w-3xl mx-auto mb-5 flex justify-between items-center bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+    <a href="index.html" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold px-3.5 py-2 rounded-lg transition border border-slate-300">
+      &#8592; Home
+    </a>
+    <span class="text-xs font-semibold text-slate-500 hidden sm:inline">D–G–A Tuning (Re–Sol–La)</span>
+    <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
+      Print / PDF
+    </button>
+  </div>
+
+  <main class="max-w-3xl mx-auto space-y-5">
+
+    <!-- Header -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 mb-2">How to Read Tabs</h1>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        <strong>Tab</strong> (tablature) follows the western guitar tab model and tells you <strong>exactly where to put your fingers</strong>—without needing to read traditional musical notation first.
+      </p>
+    </header>
+
+    <!-- 3 Lines Explanation -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-sm font-extrabold uppercase tracking-wide text-slate-900 mb-3">The 3 Lines = Your 3 Courses of Strings</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="font-extrabold text-slate-900">Top Line → D (Re)</div>
+          <div class="text-xs text-slate-500 mt-0.5">Thinnest strings, furthest away from you (closest to the <strong>floor ↓</strong>).</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="font-extrabold text-slate-900">Middle Line → G (Sol)</div>
+          <div class="text-xs text-slate-500 mt-0.5">The middle pair of strings.</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="font-extrabold text-slate-900">Bottom Line → A (La)</div>
+          <div class="text-xs text-slate-500 mt-0.5">Thickest strings, closest to your <strong>chin ↑</strong> (often played with the thumb).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Starter Example Tab -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+      <div class="flex flex-wrap justify-between items-baseline gap-2 mb-3">
+        <h2 class="text-sm font-extrabold uppercase tracking-wide text-slate-900">Example Tune (Broken Into 4 Easy Phrases)</h2>
+        <span class="text-xs text-slate-500">Read each phrase left to right</span>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1.5 items-center">
+        <span><span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-slate-700 text-white text-[10px] font-bold mr-1">4</span><strong>(T)</strong> = Thumb (press top <strong>A / Chin ↑</strong> string)</span>
+        <span><strong>0</strong> = Open string</span>
+        <span><strong>Solfège:</strong> Do=C &middot; Re=D &middot; Mi=E &middot; Fa=F &middot; Sol=G &middot; La=A &middot; Si=B</span>
+      </div>
+      <div class="space-y-3 mb-5" id="tab-container"></div>
+
+      <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-2">Step-by-Step Walkthrough</h3>
+      <ol class="space-y-2 text-sm text-slate-700 list-decimal list-inside">
+        <li>Press your finger on <strong>Fret 3</strong> of the <strong>D (Re)</strong> string (furthest away from you) and strike it.</li>
+        <li>Play <strong>Fret 3, Fret 7, Fret 4, Fret 3</strong>, then lift all fingers off to play <strong>Open (0)</strong>—all on the <strong>D string</strong>.</li>
+        <li>Next, press <strong>Fret 4</strong> on the <strong>A (La)</strong> string (most players use their <strong>thumb</strong> over the top for this note, though it's up to you).</li>
+        <li>Continue with <strong>0 – 3 – 7 – 4 – 3 – 0 – 3</strong> on the D string, alternating with <strong>4</strong> on the A string, ending with <strong>4 (A) – 3 (D) – 3 (D) – 3 (D)</strong>.</li>
+        <li>The final three notes (<strong>3 – 3 – 3</strong>) can be played as single notes on the D string, or you can strike all three strings together as a <strong>chord</strong>.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <script>
+    const phrases = [
+      {
+        title: 'Phrase 1 — Opening Motif (D string)',
+        notes: [
+          { s: 0, f: 3, n: 'Mi' }, { s: 0, f: 3, n: 'Mi' },
+          { s: 0, f: 7, n: 'Sol' }, { s: 0, f: 4, n: 'Fa' },
+          { s: 0, f: 3, n: 'Mi' }, { s: 0, f: 0, n: 'Re' }
+        ]
+      },
+      {
+        title: 'Phrase 2 — Thumb Dip & Repeat',
+        notes: [
+          { s: 2, f: 4, n: 'Do' }, { s: 0, f: 0, n: 'Re' },
+          { s: 0, f: 3, n: 'Mi' }, { s: 0, f: 7, n: 'Sol' },
+          { s: 0, f: 4, n: 'Fa' }, { s: 0, f: 3, n: 'Mi' }
+        ]
+      },
+      {
+        title: 'Phrase 3 — Back & Forth (D ↔ A thumb)',
+        notes: [
+          { s: 0, f: 0, n: 'Re' }, { s: 0, f: 3, n: 'Mi' },
+          { s: 2, f: 4, n: 'Do' }, { s: 0, f: 0, n: 'Re' },
+          { s: 2, f: 4, n: 'Do' }, { s: 0, f: 0, n: 'Re' }
+        ]
+      },
+      {
+        title: 'Phrase 4 — Ending (Single Notes or Chord)',
+        notes: [
+          { s: 2, f: 4, n: 'Do' }, { s: 0, f: 3, n: 'Mi' },
+          { s: 0, f: 3, n: 'Mi' }, { s: 0, f: 3, n: 'Mi' }
+        ]
+      }
+    ];
+
+    function buildPhraseSVG(notes) {
+      const w = 440, h = 92;
+      const lineY = [22, 42, 62];
+      const labels = [
+        { s: 'D', sub: 'Floor ↓' },
+        { s: 'G', sub: 'Mid' },
+        { s: 'A', sub: 'Chin ↑' }
+      ];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">`;
+      lineY.forEach((y, idx) => {
+        svg += `<text x="6" y="${y + 4}" font-size="12" font-weight="800" fill="${idx === 0 ? '#0f172a' : '#64748b'}">${labels[idx].s}</text>`;
+        svg += `<text x="20" y="${y + 3.5}" font-size="8" font-weight="500" fill="#64748b">${labels[idx].sub}</text>`;
+        svg += `<line x1="56" y1="${y}" x2="${w - 10}" y2="${y}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+      });
+
+      svg += `<line x1="56" y1="${lineY[0]}" x2="56" y2="${lineY[2]}" stroke="#94a3b8" stroke-width="1.5"/>`;
+      svg += `<line x1="${w - 10}" y1="${lineY[0]}" x2="${w - 10}" y2="${lineY[2]}" stroke="#94a3b8" stroke-width="1.5"/>`;
+
+      const step = notes.length > 1 ? (w - 110) / (notes.length - 1) : 0;
+      notes.forEach((pt, i) => {
+        const x = notes.length > 1 ? (88 + i * step) : w / 2;
+        const y = lineY[pt.s];
+        const isThumb = pt.s === 2;
+        svg += `<rect x="${x - 10}" y="${y - 9}" width="20" height="18" rx="4" fill="${isThumb ? '#334155' : '#ffffff'}" stroke="#0f172a" stroke-width="1.3"/>`;
+        svg += `<text x="${x}" y="${y + 4}" font-size="12" font-weight="800" fill="${isThumb ? '#ffffff' : '#0f172a'}" text-anchor="middle">${pt.f}</text>`;
+        svg += `<text x="${x}" y="84" font-size="10" font-weight="700" fill="${isThumb ? '#334155' : '#475569'}" text-anchor="middle">${pt.n}${isThumb ? ' (T)' : ''}</text>`;
+      });
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderExample() {
+      const container = document.getElementById('tab-container');
+      container.innerHTML = phrases.map(p => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">${p.title}</div>
+          ${buildPhraseSVG(p.notes)}
+        </div>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', renderExample);
+  </script>
+</body>
+</html>

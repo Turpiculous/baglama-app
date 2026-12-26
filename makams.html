@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turkish Makams — Short-Neck Bağlama (D–G–A)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen p-4 sm:p-6">
+
+  <!-- Top Navigation Bar -->
+  <div class="no-print max-w-3xl mx-auto mb-5 flex justify-between items-center bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+    <a href="index.html" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold px-3.5 py-2 rounded-lg transition border border-slate-300">
+      &#8592; Home
+    </a>
+    <span class="text-xs font-semibold text-slate-500 hidden sm:inline">D–G–A Tuning (Re–Sol–La)</span>
+    <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
+      Print / PDF
+    </button>
+  </div>
+
+  <main class="max-w-3xl mx-auto space-y-5">
+
+    <!-- Header & Intro -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 mb-2">Turkish Makams</h1>
+      <p class="text-sm text-slate-600 leading-relaxed mb-3">
+        A <strong>makam</strong> is a melodic mode built from whole tones, half tones, and microtones—each with its own emotional character and resting note.
+      </p>
+      <p class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-3 leading-relaxed">
+        <strong>How to read these charts:</strong> The 3 lines show your strings in playing position—<strong>D (Floor ↓)</strong> on top, <strong>G (Middle)</strong> in the middle, and <strong>A (Chin ↑)</strong> on the bottom. Numbers are the fret to press (<strong>0</strong> = open string).
+        <span class="block mt-1.5"><span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold mr-1">0</span> &amp; <strong>★</strong> = <strong>Karar</strong> (the home/resting note that gives the makam its mood).</span>
+        <span class="block mt-1.5"><strong>Accidentals:</strong> <strong>b</strong> = Bemol (flat) &middot; <strong>b2</strong> = Microtonal flat &middot; <strong>#</strong> = Diyez (sharp) &middot; <strong>#3</strong> = Microtonal sharp</span>
+        <span class="block mt-1"><strong>Turkish = Western:</strong> Do=C &middot; Re=D &middot; Mi=E &middot; Fa=F &middot; Sol=G &middot; La=A &middot; Si=B</span>
+      </p>
+    </header>
+
+    <!-- Makam Cards Container (Populated by JS) -->
+    <div id="makams-container" class="space-y-4"></div>
+
+    <!-- Closing Note -->
+    <footer class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed">
+      This is a small sample of Turkish makams—there are over 500 known makams, with around 150 still in use today. Every makam carries its own distinct mood and emotional character, and each of these examples gives you a great starting point on the short-neck bağlama.
+    </footer>
+
+  </main>
+
+  <script>
+    const makams = [
+      {
+        name: 'Hijaz',
+        badge: 'Start Here',
+        mood: 'Melancholic & Expressive',
+        desc: 'Its distinct emotional nature characterizes this makam. Often associated with a feeling of melancholy, it is a staple in Turkish classical and folk music.',
+        notes: [
+          { s: 1, f: 3, n: 'La', karar: true },
+          { s: 1, f: 4, n: 'Sib' },
+          { s: 1, f: 5, n: 'Sib2' },
+          { s: 0, f: 0, n: 'Re' },
+          { s: 0, f: 3, n: 'Mi' },
+          { s: 0, f: 5, n: 'Fa#3' },
+          { s: 0, f: 7, n: 'Sol' },
+          { s: 0, f: 10, n: 'La' }
+        ]
+      },
+      {
+        name: 'Rast',
+        mood: 'Bright & Positive',
+        desc: 'Exceptionally popular and commonly found in Turkish musical compositions. Its character is bright and positive, often symbolizing happiness.',
+        notes: [
+          { s: 1, f: 0, n: 'Sol', karar: true },
+          { s: 1, f: 3, n: 'La' },
+          { s: 1, f: 5, n: 'Sib2' },
+          { s: 2, f: 4, n: 'Do' },
+          { s: 0, f: 0, n: 'Re' },
+          { s: 0, f: 3, n: 'Mi' },
+          { s: 0, f: 5, n: 'Fa#3' },
+          { s: 0, f: 7, n: 'Sol' }
+        ]
+      },
+      {
+        name: 'Hüzzam',
+        mood: 'Longing & Nostalgia',
+        desc: 'Distinguished by its deep emotional quality. Commonly used in Turkish classical and folk music to create a feeling of longing and nostalgia.',
+        notes: [
+          { s: 1, f: 5, n: 'Sib2', karar: true },
+          { s: 2, f: 4, n: 'Do' },
+          { s: 0, f: 0, n: 'Re' },
+          { s: 0, f: 2, n: 'Mib2' },
+          { s: 0, f: 6, n: 'Fa#' },
+          { s: 0, f: 7, n: 'Sol' },
+          { s: 0, f: 10, n: 'La' },
+          { s: 0, f: 12, n: 'Sib2' }
+        ]
+      },
+      {
+        name: 'Uşşak',
+        badge: 'Start Here',
+        mood: 'Flexible & Expressive',
+        desc: 'A flexible makam suitable for expressing many emotions. Commonly used across Turkish classical and folk compositions.',
+        notes: [
+          { s: 1, f: 3, n: 'La', karar: true },
+          { s: 1, f: 5, n: 'Sib2' },
+          { s: 2, f: 4, n: 'Do' },
+          { s: 0, f: 0, n: 'Re' },
+          { s: 0, f: 3, n: 'Mi' },
+          { s: 0, f: 4, n: 'Fa' },
+          { s: 0, f: 7, n: 'Sol' },
+          { s: 0, f: 10, n: 'La' }
+        ]
+      },
+      {
+        name: 'Saba',
+        mood: 'Peace & Calm',
+        desc: 'Evokes feelings of peace and calm with its warm, contemplative tonal colour.',
+        notes: [
+          { s: 1, f: 3, n: 'La', karar: true },
+          { s: 1, f: 5, n: 'Sib2' },
+          { s: 2, f: 4, n: 'Do' },
+          { s: 2, f: 6, n: 'Do#' },
+          { s: 0, f: 3, n: 'Mi' },
+          { s: 0, f: 4, n: 'Fa' },
+          { s: 0, f: 7, n: 'Sol' },
+          { s: 0, f: 10, n: 'La' }
+        ]
+      },
+      {
+        name: 'Kürdi',
+        mood: 'Unique & Captivating',
+        desc: 'Its character stands out as unique and captivating. Used in classical and folk music alike for its distinctive sound.',
+        notes: [
+          { s: 1, f: 3, n: 'La', karar: true },
+          { s: 1, f: 4, n: 'Sib' },
+          { s: 2, f: 4, n: 'Do' },
+          { s: 0, f: 0, n: 'Re' },
+          { s: 0, f: 3, n: 'Mi' },
+          { s: 0, f: 4, n: 'Fa' },
+          { s: 0, f: 7, n: 'Sol' },
+          { s: 0, f: 10, n: 'La' }
+        ]
+      }
+    ];
+
+    function buildTabSVG(notes) {
+      const w = 520, h = 92;
+      const lineY = [22, 42, 62];
+      const labels = [
+        { s: 'D', sub: 'Floor ↓' },
+        { s: 'G', sub: 'Mid' },
+        { s: 'A', sub: 'Chin ↑' }
+      ];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">`;
+      lineY.forEach((y, idx) => {
+        svg += `<text x="6" y="${y + 4}" font-size="12" font-weight="800" fill="${idx === 0 ? '#0f172a' : '#64748b'}">${labels[idx].s}</text>`;
+        svg += `<text x="20" y="${y + 3.5}" font-size="8" font-weight="500" fill="#64748b">${labels[idx].sub}</text>`;
+        svg += `<line x1="56" y1="${y}" x2="${w - 10}" y2="${y}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+      });
+
+      const step = (w - 86) / (notes.length - 1);
+      notes.forEach((pt, i) => {
+        const x = 76 + i * step;
+        const y = lineY[pt.s];
+        const fill = pt.karar ? '#0f172a' : '#ffffff';
+        const textFill = pt.karar ? '#ffffff' : '#0f172a';
+        svg += `<rect x="${x - 10}" y="${y - 9}" width="20" height="18" rx="4" fill="${fill}" stroke="#0f172a" stroke-width="${pt.karar ? '1.6' : '1.2'}"/>`;
+        svg += `<text x="${x}" y="${y + 4}" font-size="11.5" font-weight="800" fill="${textFill}" text-anchor="middle">${pt.f}</text>`;
+        svg += `<text x="${x}" y="84" font-size="9.5" font-weight="${pt.karar ? '800' : '700'}" fill="${pt.karar ? '#0f172a' : '#475569'}" text-anchor="middle">${pt.n}${pt.karar ? ' ★' : ''}</text>`;
+      });
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    const container = document.getElementById('makams-container');
+    makams.forEach(m => {
+      const card = document.createElement('section');
+      card.className = 'bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm';
+      const badgeHtml = m.badge
+        ? `<span class="text-[10px] font-extrabold uppercase tracking-wide bg-emerald-600 text-white px-2 py-0.5 rounded-full">${m.badge}</span>`
+        : '';
+      card.innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-extrabold text-slate-900">${m.name}</h2>
+            ${badgeHtml}
+          </div>
+          <span class="text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full">${m.mood}</span>
+        </div>
+        <p class="text-sm text-slate-600 mb-3">${m.desc}</p>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 overflow-x-auto">
+          ${buildTabSVG(m.notes)}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Short-Neck Bağlama Staves — D–G–A Tuning</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1e293b;
+      --panel-bg: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.35;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .btn-home {
+      text-decoration: none;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .btn-print {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      opacity: 0.9;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10mm 12mm;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 17px;
+      letter-spacing: 0.01em;
+      margin-bottom: 2px;
+    }
+
+    header .subtitle {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .reentrant-box {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+
+    .reentrant-box p {
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .reentrant-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .string-section {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px 4px 10px;
+      margin-bottom: 7px;
+      background: #fff;
+      overflow-x: auto;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+      margin-bottom: 2px;
+    }
+
+    .section-title span {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    svg.diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 10.5px;
+      background: var(--panel-bg);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      .toolbar { flex-wrap: wrap; }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 12px;
+      }
+      .reentrant-box {
+        grid-template-columns: 1fr;
+      }
+      .string-section svg.diagram {
+        min-width: 580px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+      }
+
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        background: #fff;
+        padding: 0;
+        margin: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+      }
+
+      .reentrant-box,
+      .legend {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="index.html" class="btn-home">&#8592; Home</a>
+      <p><strong>D–G–A Tuning (Re–Sol–La)</strong> &bull; Sized for A4.</p>
+    </div>
+    <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <h1>Short-Neck Bağlama — Musical Staves (D–G–A Tuning)</h1>
+      <div class="subtitle">Turkish Solfège (Do, Re, Mi…) with Western Letters &bull; Frets 1–10</div>
+    </header>
+
+    <!-- Open Strings & Reentrant Tuning Explanation -->
+    <section class="reentrant-box">
+      <div>
+        <p><strong>Reentrant Tuning (Open Strings):</strong> The top string (<strong>A / La</strong>, nearest your chin) has a higher pitch than the middle string (<strong>G / Sol</strong>). The bottom string (<strong>D / Re</strong>, closest to the floor) is the highest pitch.</p>
+        <p>Every diagram below maps <strong>Frets 1–10</strong> directly to the treble clef staff using Turkish solfège with Western letter hints.</p>
+      </div>
+      <div id="open-staff-container"></div>
+    </section>
+
+    <!-- D (Re) String Section -->
+    <section class="string-section">
+      <div class="section-title">
+        <div>1. D (Re) String — Thinnest / Floor ↓</div>
+        <span>Highest Pitch</span>
+      </div>
+      <div id="staff-d"></div>
+    </section>
+
+    <!-- G (Sol) String Section -->
+    <section class="string-section">
+      <div class="section-title">
+        <div>2. G (Sol) String — Middle / Mid</div>
+        <span>Lowest Pitch</span>
+      </div>
+      <div id="staff-g"></div>
+    </section>
+
+    <!-- A (La) String Section -->
+    <section class="string-section">
+      <div class="section-title">
+        <div>3. A (La) String — Thickest / Chin ↑</div>
+        <span>Middle Pitch</span>
+      </div>
+      <div id="staff-a"></div>
+    </section>
+
+    <div class="legend">
+      <div><strong>Turkish = Western:</strong> Do=C &middot; Re=D &middot; Mi=E &middot; Fa=F &middot; Sol=G &middot; La=A &middot; Si=B</div>
+      <div><strong>Circled Frets (&#9711;):</strong> Wider fret positions (1, 4, 7, 8)</div>
+      <div><strong>Natural Notes:</strong> White circle on neck &bull; Bold label</div>
+      <div><strong>b</strong> = Bemol (flat) &bull; <strong>b2</strong> = Microtonal flat &bull; <strong>#</strong> = Diyez (sharp) &bull; <strong>#3</strong> = Microtonal sharp</div>
+    </div>
+  </main>
+
+  <script>
+    function stepToY(step, bottomLineY, lineGap) {
+      return bottomLineY - step * (lineGap / 2);
+    }
+
+    function drawOpenStringsStaff() {
+      const w = 220, h = 76;
+      const left = 18, right = w - 10;
+      const bottomY = 58, lineGap = 9;
+      let svg = `<svg class="diagram" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+
+      for (let i = 0; i < 5; i++) {
+        const y = bottomY - i * lineGap;
+        svg += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#1e293b" stroke-width="1"/>`;
+      }
+
+      svg += `<text x="${left + 3}" y="${bottomY - 6}" font-size="38" fill="#0f172a" font-family="Georgia, serif">&#119070;</text>`;
+
+      const notes = [
+        { x: 82,  step: 2, label: 'Sol (G)', sub: 'Mid' },
+        { x: 132, step: 3, label: 'La (A)',  sub: 'Chin ↑' },
+        { x: 182, step: 6, label: 'Re (D)',  sub: 'Floor ↓' }
+      ];
+
+      notes.forEach(n => {
+        const y = stepToY(n.step, bottomY, lineGap);
+        svg += `<line x1="${n.x + 5.5}" y1="${y}" x2="${n.x + 5.5}" y2="${y + 20}" stroke="#0f172a" stroke-width="1.2"/>`;
+        svg += `<circle cx="${n.x}" cy="${y}" r="6" fill="#0f172a"/>`;
+        svg += `<text x="${n.x}" y="${y + 2.5}" font-size="5.8" font-weight="700" fill="#fff" text-anchor="middle">${n.label.split(' ')[0]}</text>`;
+        svg += `<text x="${n.x}" y="${h - 4}" font-size="7" fill="#475569" text-anchor="middle">${n.sub}: ${n.label}</text>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById('open-staff-container').innerHTML = svg;
+    }
+
+    function drawStringDiagram(containerId, activeRowIndex, notesData) {
+      const w = 680, h = 198;
+      const neckX = 48, neckW = 612, fretW = neckW / 10;
+      const rowY = [24, 42, 60];
+      const fretNumY = 82;
+      const staffBottomY = 166;
+      const lineGap = 9;
+      const widerFrets = new Set([1, 4, 7, 8]);
+
+      let svg = `<svg class="diagram" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+
+      const stringLabels = ['D (Re)', 'G (Sol)', 'A (La)'];
+      stringLabels.forEach((lbl, idx) => {
+        const weight = idx === activeRowIndex ? '700' : '400';
+        const color = idx === activeRowIndex ? '#0f172a' : '#64748b';
+        svg += `<text x="${neckX - 8}" y="${rowY[idx] + 3.5}" font-size="10" font-weight="${weight}" fill="${color}" text-anchor="end">${lbl}</text>`;
+        svg += `<line x1="${neckX}" y1="${rowY[idx]}" x2="${neckX + neckW}" y2="${rowY[idx]}" stroke="#64748b" stroke-width="${idx === activeRowIndex ? 1.4 : 0.9}"/>`;
+      });
+
+      for (let f = 0; f <= 10; f++) {
+        const x = neckX + f * fretW;
+        const sw = f === 0 ? 2.4 : 1;
+        svg += `<line x1="${x}" y1="${rowY[0] - 8}" x2="${x}" y2="${rowY[2] + 8}" stroke="#334155" stroke-width="${sw}"/>`;
+      }
+
+      for (let i = 0; i < 5; i++) {
+        const y = staffBottomY - i * lineGap;
+        svg += `<line x1="${neckX - 18}" y1="${y}" x2="${neckX + neckW}" y2="${y}" stroke="#1e293b" stroke-width="1"/>`;
+      }
+
+      svg += `<text x="${neckX - 20}" y="${staffBottomY - 6}" font-size="40" fill="#0f172a" font-family="Georgia, serif">&#119070;</text>`;
+
+      svg += `<defs>
+        <marker id="arr-${containerId}" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+          <polygon points="0,0 5,2.5 0,5" fill="#475569"/>
+        </marker>
+      </defs>`;
+
+      notesData.forEach((n, i) => {
+        const fret = i + 1;
+        const cx = neckX + i * fretW + fretW / 2;
+        const noteY = stepToY(n.step, staffBottomY, lineGap);
+
+        if (widerFrets.has(fret)) {
+          svg += `<circle cx="${cx}" cy="${fretNumY}" r="8.5" fill="#fff" stroke="#0f172a" stroke-width="1.3"/>`;
+        }
+        svg += `<text x="${cx}" y="${fretNumY + 3.5}" font-size="9.5" font-weight="${widerFrets.has(fret) ? '700' : '500'}" fill="#0f172a" text-anchor="middle">${fret}</text>`;
+
+        const arrowEndY = noteY - 9;
+        svg += `<line x1="${cx}" y1="${fretNumY + 10}" x2="${cx}" y2="${Math.max(fretNumY + 16, arrowEndY)}" stroke="#64748b" stroke-width="0.9" marker-end="url(#arr-${containerId})"/>`;
+
+        const fill = n.natural ? '#ffffff' : '#1e293b';
+        const textFill = n.natural ? '#0f172a' : '#ffffff';
+        const r = 11.5;
+        svg += `<circle cx="${cx}" cy="${rowY[activeRowIndex]}" r="${r}" fill="${fill}" stroke="#0f172a" stroke-width="1.3"/>`;
+        svg += `<text x="${cx}" y="${rowY[activeRowIndex] + 3}" font-size="${n.turk.length > 4 ? 7.2 : 8.2}" font-weight="700" fill="${textFill}" text-anchor="middle">${n.turk}</text>`;
+
+        if (n.step >= 10) {
+          const ledgerY = stepToY(10, staffBottomY, lineGap);
+          svg += `<line x1="${cx - 10}" y1="${ledgerY}" x2="${cx + 10}" y2="${ledgerY}" stroke="#0f172a" stroke-width="1"/>`;
+        }
+
+        svg += `<line x1="${cx + 5.5}" y1="${noteY}" x2="${cx + 5.5}" y2="${noteY + 20}" stroke="#0f172a" stroke-width="1.1"/>`;
+        svg += `<circle cx="${cx}" cy="${noteY}" r="5.8" fill="${n.natural ? '#0f172a' : '#334155'}"/>`;
+        if (n.natural) {
+          svg += `<text x="${cx}" y="${noteY + 2.5}" font-size="6.8" font-weight="700" fill="#ffffff" text-anchor="middle">${n.west}</text>`;
+        }
+
+        if (n.acc) {
+          svg += `<text x="${cx - 9}" y="${noteY + 3}" font-size="9" font-weight="700" fill="#0f172a" text-anchor="end">${n.acc}</text>`;
+        }
+
+        svg += `<text x="${cx}" y="${h - 4}" font-size="7.5" fill="#475569" text-anchor="middle">${n.natural ? n.turk + ' (' + n.west + ')' : n.turk}</text>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById(containerId).innerHTML = svg;
+    }
+
+    const dStringNotes = [
+      { turk: 'Mib',  west: 'E', step: 7,  natural: false, acc: 'b' },
+      { turk: 'Mib2', west: 'E', step: 7,  natural: false, acc: 'b2' },
+      { turk: 'Mi',   west: 'E', step: 7,  natural: true },
+      { turk: 'Fa',   west: 'F', step: 8,  natural: true },
+      { turk: 'Fa#3', west: 'F', step: 8,  natural: false, acc: '#3' },
+      { turk: 'Fa#',  west: 'F', step: 8,  natural: false, acc: '#' },
+      { turk: 'Sol',  west: 'G', step: 9,  natural: true },
+      { turk: 'Lab',  west: 'A', step: 10, natural: false, acc: 'b' },
+      { turk: 'Lab2', west: 'A', step: 10, natural: false, acc: 'b2' },
+      { turk: 'La',   west: 'A', step: 10, natural: true }
+    ];
+
+    const gStringNotes = [
+      { turk: 'Lab',  west: 'A', step: 3, natural: false, acc: 'b' },
+      { turk: 'Lab2', west: 'A', step: 3, natural: false, acc: 'b2' },
+      { turk: 'La',   west: 'A', step: 3, natural: true },
+      { turk: 'Sib',  west: 'B', step: 4, natural: false, acc: 'b' },
+      { turk: 'Sib2', west: 'B', step: 4, natural: false, acc: 'b2' },
+      { turk: 'Si',   west: 'B', step: 4, natural: true },
+      { turk: 'Do',   west: 'C', step: 5, natural: true },
+      { turk: 'Do#3', west: 'C', step: 5, natural: false, acc: '#3' },
+      { turk: 'Do#',  west: 'C', step: 5, natural: false, acc: '#' },
+      { turk: 'Re',   west: 'D', step: 6, natural: true }
+    ];
+
+    const aStringNotes = [
+      { turk: 'Sib',  west: 'B', step: 4, natural: false, acc: 'b' },
+      { turk: 'Sib2', west: 'B', step: 4, natural: false, acc: 'b2' },
+      { turk: 'Si',   west: 'B', step: 4, natural: true },
+      { turk: 'Do',   west: 'C', step: 5, natural: true },
+      { turk: 'Do#3', west: 'C', step: 5, natural: false, acc: '#3' },
+      { turk: 'Do#',  west: 'C', step: 5, natural: false, acc: '#' },
+      { turk: 'Re',   west: 'D', step: 6, natural: true },
+      { turk: 'Mib',  west: 'E', step: 7, natural: false, acc: 'b' },
+      { turk: 'Mib2', west: 'E', step: 7, natural: false, acc: 'b2' },
+      { turk: 'Mi',   west: 'E', step: 7, natural: true }
+    ];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      drawOpenStringsStaff();
+      drawStringDiagram('staff-d', 0, dStringNotes);
+      drawStringDiagram('staff-g', 1, gStringNotes);
+      drawStringDiagram('staff-a', 2, aStringNotes);
+    });
+  </script>
+</body>
+</html>
