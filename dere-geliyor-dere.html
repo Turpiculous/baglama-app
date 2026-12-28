@@ -89,13 +89,17 @@
 
       <!-- Tempo Slider & Quick Presets -->
       <div class="flex flex-col sm:flex-row items-center gap-3">
-        <input id="bpm-slider" type="range" min="45" max="120" value="99" oninput="setBpm(this.value)" class="w-full accent-amber-400 cursor-pointer" />
+        <input id="bpm-slider" type="range" min="45" max="175" value="99" oninput="setBpm(this.value)" class="w-full accent-amber-400 cursor-pointer" />
         <div class="flex gap-1.5 shrink-0">
           <button onclick="setBpm(60)" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1.5 rounded-lg cursor-pointer">60 Slow</button>
-          <button onclick="setBpm(75)" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1.5 rounded-lg cursor-pointer">75 Mid</button>
           <button onclick="setBpm(99)" class="text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 px-2.5 py-1.5 rounded-lg cursor-pointer">99 Target</button>
+          <button onclick="setBpm(140)" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1.5 rounded-lg cursor-pointer">140 Fast</button>
+          <button onclick="setBpm(175)" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1.5 rounded-lg cursor-pointer">175 Max</button>
         </div>
       </div>
+      <p class="text-[11px] text-slate-400 mt-2.5 text-center sm:text-left">
+        No sound on iPhone? Flip the side <strong>Silent Mode</strong> switch <strong>off</strong> (no orange showing) and turn up your volume.
+      </p>
     </section>
 
     <!-- Tab Phrases Container -->
@@ -124,7 +128,7 @@
 
   <script>
     // =========================================================================
-    // 1. LIVE 9/8 METRONOME (Web Audio API - Accents on beats 1, 3, 5, 7)
+    // 1. LIVE 9/8 METRONOME (Web Audio API - iPhone Safari Unlocked + Louder)
     // =========================================================================
     let audioCtx = null;
     let isPlaying = false;
@@ -132,6 +136,23 @@
     let bpm = 99;
     let timerId = null;
     const accentBeats = new Set([0, 2, 4, 6]); // 1, 3, 5, 7 in 0-indexed
+
+    function unlockAudio() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      // Play a tiny silent buffer to reliably unlock audio on iOS Safari
+      const buffer = audioCtx.createBuffer(1, 1, 22050);
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audioCtx.destination);
+      source.start(0);
+    }
 
     function setBpm(val) {
       bpm = Number(val);
@@ -145,21 +166,27 @@
 
     function playClick(beatIdx) {
       if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       const isAccent = accentBeats.has(beatIdx);
       const isDownbeat = beatIdx === 0;
 
       osc.type = 'triangle';
-      osc.frequency.value = isDownbeat ? 1050 : (isAccent ? 780 : 480);
+      osc.frequency.setValueAtTime(isDownbeat ? 1100 : (isAccent ? 820 : 520), now);
 
-      gain.gain.setValueAtTime(isDownbeat ? 0.35 : (isAccent ? 0.22 : 0.10), audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
+      const peak = isDownbeat ? 0.65 : (isAccent ? 0.42 : 0.22);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
 
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.06);
+      osc.start(now);
+      osc.stop(now + 0.1);
     }
 
     function highlightBeat(beatIdx) {
@@ -182,12 +209,7 @@
     function toggleMetronome() {
       const btn = document.getElementById('toggle-metro');
       if (!isPlaying) {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+        unlockAudio();
         isPlaying = true;
         currentBeat = 0;
         btn.innerHTML = '&#9632; Stop';
@@ -317,7 +339,7 @@
     function buildProportionalBarSVG(notes) {
       const w = 560, h = 132;
       const startX = 62;
-      const totalWidth = w - startX - 14; // 484px for 9 eighth-note counts
+      const totalWidth = w - startX - 14;
       const unitW = totalWidth / 9;
       const lineY = [40, 60, 80];
       const labels = [
@@ -328,7 +350,6 @@
 
       let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">`;
 
-      // Top 9/8 beat grid numbers (1 2 | 3 4 | 5 6 | 7 8 9) with subtle dividers
       for (let b = 0; b < 9; b++) {
         const bx = startX + b * unitW;
         const isAccent = accentBeats.has(b);
@@ -339,18 +360,15 @@
         svg += `<text x="${bx + unitW / 2}" y="22.5" font-size="9.5" font-weight="${isAccent ? '800' : '600'}" fill="${isAccent ? '#9f1239' : '#94a3b8'}" text-anchor="middle">${b + 1}</text>`;
       }
 
-      // 3 Tab lines
       lineY.forEach((y, idx) => {
         svg += `<text x="6" y="${y + 4}" font-size="12" font-weight="800" fill="${idx === 0 ? '#0f172a' : '#64748b'}">${labels[idx].s}</text>`;
         svg += `<text x="20" y="${y + 3.5}" font-size="8" font-weight="500" fill="#64748b">${labels[idx].sub}</text>`;
         svg += `<line x1="${startX}" y1="${y}" x2="${w - 14}" y2="${y}" stroke="#cbd5e1" stroke-width="1.5"/>`;
       });
 
-      // Outer bar lines
       svg += `<line x1="${startX}" y1="${lineY[0]}" x2="${startX}" y2="${lineY[2]}" stroke="#64748b" stroke-width="1.8"/>`;
       svg += `<line x1="${w - 14}" y1="${lineY[0]}" x2="${w - 14}" y2="${lineY[2]}" stroke="#64748b" stroke-width="1.8"/>`;
 
-      // Render notes proportionally based on duration (dur)
       let currentBeatPos = 0;
       notes.forEach(pt => {
         const slotX = startX + currentBeatPos * unitW;
@@ -364,15 +382,12 @@
         const stroke = isFlat ? '#b45309' : '#0f172a';
         const textFill = isThumb ? '#ffffff' : '#0f172a';
 
-        // Piano-roll duration bar underneath the tab lines
         const barColor = pt.dur >= 2 ? '#f59e0b' : '#cbd5e1';
         svg += `<rect x="${slotX + 3}" y="91" width="${Math.max(10, slotW - 6)}" height="6" rx="3" fill="${barColor}"/>`;
 
-        // Fret number box
         svg += `<rect x="${cx - 10}" y="${y - 9}" width="20" height="18" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${pt.hold ? '2' : '1.3'}"/>`;
         svg += `<text x="${cx}" y="${y + 4}" font-size="12" font-weight="800" fill="${textFill}" text-anchor="middle">${pt.f}</text>`;
 
-        // Turkish note name & lyric
         svg += `<text x="${cx}" y="110" font-size="9" font-weight="700" fill="${isThumb ? '#334155' : (isFlat ? '#92400e' : '#475569')}" text-anchor="middle">${pt.n}${isThumb ? ' (T)' : ''}</text>`;
         svg += `<text x="${cx}" y="124" font-size="9.5" font-weight="600" fill="#64748b" text-anchor="middle">${pt.lyric}</text>`;
 
@@ -391,10 +406,3 @@
           <span class="text-[11px] font-semibold text-slate-500">${b.sub}</span>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 overflow-x-auto">
-          ${buildProportionalBarSVG(b.notes)}
-        </div>
-      </section>
-    `).join('');
-  </script>
-</body>
-</html>
